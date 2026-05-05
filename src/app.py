@@ -35,7 +35,7 @@ if st.button("Tahmin Et"):
         risk_yok = probs[0].item()
         risk_var = probs[1].item()
 
-        pred = 1 if risk_var >= THRESHOLD else 0
+        pred = 1 if (risk_var > risk_yok and risk_var > 0.5) else 0
 
         if pred == 1:
             st.error(f"⚠️ Risk VAR (%{risk_var*100:.2f})")
@@ -44,3 +44,8 @@ if st.button("Tahmin Et"):
 
         st.write("Risk Yok:", f"%{risk_yok*100:.2f}")
         st.write("Risk Var:", f"%{risk_var*100:.2f}")
+st.markdown("""
+<div style="margin-top:30px; font-size:13px; color:red; text-align:center;">
+⚠️ Bu sistem klinik teşhis aracı değildir. Akademik proje kapsamında geliştirilmiştir.
+</div>
+""", unsafe_allow_html=True)
